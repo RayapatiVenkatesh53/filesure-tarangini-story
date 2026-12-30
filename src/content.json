@@ -38,7 +38,7 @@
   "notes": [
     [
       "Mixed units",
-      "Converted every account to ₹ lakh. Divide rupees by 1,00,000 and multiply crores by 100. The snapshot rounds crore values to two decimals.",
+      "We calculate in lakhs. Amounts below ₹1 crore appear in lakhs (L). From ₹1 crore onward, we use crores (Cr). One crore equals 100 lakh.",
       "S1014 · S1204"
     ],
     [
@@ -48,7 +48,7 @@
     ],
     [
       "Revised accounts",
-      "The December revision replaces October’s ₹402.9 lakh revenue and ₹31.5 lakh profit with ₹412.9 lakh and ₹29.8 lakh. Both filings remain in the timeline.",
+      "The December revision replaces October’s ₹4.029 crore revenue and ₹31.5 lakh profit with ₹4.129 crore and ₹29.8 lakh. Both filings remain in the timeline.",
       "S1166 · S1171"
     ],
     [
@@ -63,7 +63,7 @@
     ],
     [
       "Possible unit error",
-      "FY 2023–24 revenue reads ₹8.91 lakh between ₹638 lakh and ₹1,124.6 lakh. We kept both revenue and profit in lakhs as filed and omitted growth rates across this year.",
+      "FY 2023–24 revenue reads ₹8.91 lakh between ₹6.38 crore and ₹11.246 crore. We kept both revenue and profit in lakhs as filed and omitted growth rates across this year.",
       "S1239"
     ]
   ],
@@ -80,7 +80,7 @@
     ],
     [
       "2022–25 · Record earnings",
-      "Profit reached ₹1.02 crore in FY 2024–25. Check the prior year’s units before comparing growth.",
+      "Profit reached ₹1.023 crore in FY 2024–25. Check the prior year’s units before comparing growth.",
       "money"
     ]
   ]
