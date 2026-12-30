@@ -9,7 +9,8 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 
-from model import analyse
+from decimal import Decimal
+from model import FACTORS, analyse
 
 ROOT = Path(__file__).resolve().parent
 SRC, OUT = ROOT/'src', ROOT/'dist'
@@ -21,11 +22,22 @@ def icon(key, size=18):
     return f'<svg aria-hidden="true" width="{size}" height="{size}" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{path}"/></svg>'
 
 
-def money(v):
+def money(v, *, compact=True):
+    """Format a signed amount in lakh rupees without rounding the filing."""
     if v is None:
         return 'Unavailable'
-    amount = f'{abs(v)/100:.2f} Cr' if abs(v) >= 100 else f'{abs(v).normalize():f} L'
-    return ('−' if v < 0 else '') + '₹' + amount
+    value = abs(Decimal(str(v)))
+    if value >= 100:
+        value /= 100
+        unit = 'Cr' if compact else 'crore'
+    else:
+        unit = 'L' if compact else 'lakh'
+    return ('−' if v < 0 else '') + f'₹{value.normalize():f} {unit}'
+
+
+def filed_amount(record, field):
+    factor = FACTORS[record.get('unit', 'rupees')]
+    return money(Decimal(str(record[field])) * factor, compact=False)
 
 
 def chart(years, solo):
@@ -37,7 +49,7 @@ def chart(years, solo):
     mode = 'profit' if solo else 'both'
     parts = [f'<div class="{mode}">']
     for t in ticks:
-        parts.append(f'<span class="axis" style="top:{y(t)}%">{t:,}</span>')
+        parts.append(f'<span class="axis" style="top:{y(t)}%">{money(t)[1:]}</span>')
     parts.append(f'<svg width="100%" height="100%" aria-hidden="true"><defs><pattern id="gap{mode}" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6L6 0" stroke="#c9cedd"/></pattern><linearGradient id="bar{mode}" x2="0" y2="1"><stop stop-color="#7046df"/><stop offset="1" stop-color="#a38bfa"/></linearGradient></defs>')
     for t in ticks:
         parts.append(f'<line x2="100%" y1="{y(t)}%" y2="{y(t)}%" stroke="#dce0ec" stroke-dasharray="4 4"/>')
@@ -64,13 +76,13 @@ def chart(years, solo):
 def describe(r, active):
     if r['form'] == 'Accounts':
         state = r.get('note', 'As filed') if r == active else 'Superseded'
-        return f"{state} · Revenue {r['revenue']} {r['unit']}, profit {r['profit']} {r['unit']}"
+        return f"{state} · Revenue {filed_amount(r, 'revenue')}, profit {filed_amount(r, 'profit')}"
     if 'directors' in r:
-        return ' and '.join(r['directors']) + f" · ₹{r['capital_inr']:,} capital"
+        return ' and '.join(r['directors']) + f" · {filed_amount(r, 'capital_inr')} capital"
     if 'shares' in r:
-        return f"{r['shares']:,} shares · ₹{r['raised_inr']/100000:g} lakh raised"
+        return f"{r['shares']:,} shares · {filed_amount(r, 'raised_inr')} raised"
     if 'lender' in r:
-        return f"{r['lender']} · ₹{r['amount_inr']/10000000:g} crore"
+        return f"{r['lender']} · {filed_amount(r, 'amount_inr')}"
     return r.get('name') or f"{r['shareholders']} shareholders"
 
 
@@ -87,7 +99,7 @@ def render(years):
     html = re.sub(r'<i data-icon="(\w+)"></i>', lambda m: '<i>'+icon(m[1])+'</i>', html)
     stats = timeline = options = ''
     plot = chart(years, False) + chart(years, True)
-    table = '<table><thead><tr><th>FY</th><th>Revenue (₹ L)</th><th>Profit (₹ L)</th></tr></thead><tbody>'
+    table = '<table><thead><tr><th>FY</th><th>Revenue</th><th>Profit</th></tr></thead><tbody>'
     for i, row in enumerate(years):
         fy, active = row['fy'], row['active']
         last = i == len(years)-1
@@ -103,7 +115,7 @@ def render(years):
         alert = '<span class="alert">!</span>' if active and warning else ''
         plot += f'<button style="left:{100*i/len(years)}%;width:{100/len(years)}%" aria-label="{title}" title="{title}" aria-pressed="{str(last).lower()}">{alert}’{fy[-2:]}</button>'
         table += ('<tr class="warn">' if warning else '<tr>') + f'<td>{fy}</td>'
-        table += ''.join(f'<td>{row[k].normalize():f}</td>' for k in ('revenue','profit')) if active else '<td colspan="2">Missing accounts</td>'
+        table += ''.join(f'<td>{money(row[k])}</td>' for k in ('revenue','profit')) if active else '<td colspan="2">Missing accounts</td>'
         table += '</tr>'
         timeline += f'<details id="fy{i}"><summary><span>FY {fy}</span>{COPY["headlines"][i]}</summary><p>{COPY["stories"][i]}</p>'
         if active:
@@ -111,7 +123,7 @@ def render(years):
         for r in row['records']:
             timeline += f'<div><small>{r["filed"]} · {escape(r["id"])}</small>{escape(r["form"])} · {escape(describe(r,active))}</div>'
         timeline += '</details>'
-    table += '</tbody></table><small>FY 2021–22 revised · FY 2023–24 unit to verify</small>'
+    table += '</tbody></table><small>L = lakh · Cr = crore<br>FY 2021–22 revised · FY 2023–24 unit to verify</small>'
     for key, fragment in dict(plot=plot, year=options, stats=stats, table=table, years=timeline,
                               summary=cards(COPY['summary']), issues=cards(COPY['notes'])).items():
         html = re.sub(f'(id="{key}"[^>]*>)', lambda m:m[1]+fragment, html, count=1)
