@@ -1,0 +1,87 @@
+{
+  "paths": {
+    "download": "M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5",
+    "calendar": "M3 5h18v16H3zM7 3v4m10-4v4M3 10h18",
+    "grid": "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+    "time": "M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5M12 7v6l4 2",
+    "shield": "M12 2 3 6v6q1 7 9 10 8-3 9-10V6zM8 12l3 3 5-6",
+    "chart": "M4 20V10m7 10V4m7 16v-7M2 20h20",
+    "table": "M3 4h18v16H3zM3 9h18M3 14h18M10 9v11",
+    "file": "M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h6",
+    "trend": "M2 18l7-8 5 5 8-10M15 5h7v7",
+    "percent": "M5 19 19 5M9 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0M21 17a3 3 0 1 1-6 0 3 3 0 0 1 6 0",
+    "money": "M5 4h14M5 9h14M6 4h4a5 5 0 0 1 0 10H6l9 8",
+    "people": "M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M2 21q0-7 8-7t8 7M17 5q6 3 0 7M19 15q3 1 3 6"
+  },
+  "headlines": [
+    "First sales and a loss",
+    "First reported profit",
+    "New shares raise ₹45 lakh",
+    "Revenue falls and losses return",
+    "A change in directors",
+    "Back in profit in the revised accounts",
+    "Revenue passes ₹6 crore",
+    "A sharp drop that needs checking",
+    "Highest reported revenue and profit"
+  ],
+  "stories": [
+    "Meera Joshi and Arvind Rao founded Tarangini with ₹1 lakh in capital. Two shareholders were reported in its first return.",
+    "Revenue grew more than fivefold. A ₹3.1 lakh loss turned into a ₹4.1 lakh profit.",
+    "Tarangini issued 15,000 shares and more than doubled its revenue.",
+    "Revenue fell by ₹16.4 lakh. Sample Bank’s loan registration came after a repayment entry for the same sum. The debt balance is unclear.",
+    "Arvind Rao left and Farah Khan joined. There are no accounts for this year in the supplied records.",
+    "The next available accounts show a profit. The revision increased revenue by ₹10 lakh and reduced profit by ₹1.7 lakh.",
+    "Revenue rose by about 55% over the revised prior year. The return lists five shareholders, up from two in FY 2017–18.",
+    "The accounts state lakhs. The figures look unusually small next to both adjacent years, so verify the unit before drawing conclusions.",
+    "Profit crossed ₹1 crore for the first time in these accounts. The prior year’s uncertain unit makes a growth percentage unreliable."
+  ],
+  "notes": [
+    [
+      "Mixed units",
+      "Converted every account to ₹ lakh. Divide rupees by 1,00,000 and multiply crores by 100. The snapshot rounds crore values to two decimals.",
+      "S1014 · S1204"
+    ],
+    [
+      "Duplicate and mixed dates",
+      "Both S1081 rows describe the same filing. We read 29/10/2019 as 2019-10-29, counted it once and sorted filings by date.",
+      "S1081"
+    ],
+    [
+      "Revised accounts",
+      "The December revision replaces October’s ₹402.9 lakh revenue and ₹31.5 lakh profit with ₹412.9 lakh and ₹29.8 lakh. Both filings remain in the timeline.",
+      "S1166 · S1171"
+    ],
+    [
+      "Missing accounts",
+      "FY 2020–21 has director filings but no accounts in this dataset. The chart leaves a gap. No zero or estimate was added.",
+      "S1130 · S1131"
+    ],
+    [
+      "Loan dates conflict",
+      "A ₹1.2 crore repayment was filed on 30 June 2019, before registration on 20 January 2020. The lender and amount match, but no loan ID links them. We show both without inferring a balance.",
+      "S1190 · S1102"
+    ],
+    [
+      "Possible unit error",
+      "FY 2023–24 revenue reads ₹8.91 lakh between ₹638 lakh and ₹1,124.6 lakh. We kept both revenue and profit in lakhs as filed and omitted growth rates across this year.",
+      "S1239"
+    ]
+  ],
+  "summary": [
+    [
+      "2016–19 · Early growth",
+      "Tarangini turned profitable in its second year and raised ₹45 lakh through new shares in 2019.",
+      "trend"
+    ],
+    [
+      "2019–22 · A turnaround",
+      "After a ₹22.6 lakh loss and a change of directors, the next available accounts showed a ₹29.8 lakh profit.",
+      "people"
+    ],
+    [
+      "2022–25 · Record earnings",
+      "Profit reached ₹1.02 crore in FY 2024–25. Check the prior year’s units before comparing growth.",
+      "money"
+    ]
+  ]
+}

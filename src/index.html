@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tarangini Packaging • FileSure Company Story</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="wrap bar"><strong><svg width="32" height="32" viewBox="0 0 32 32" fill="#6945db"><path d="M2 3h29l-6 7H9v16l-7 5Z"/><path d="M12 13h12l-6 7h-6Z" fill="#9576ff"/></svg>FileSure</strong><span class="crumb">Company Story</span><button id="download"><i data-icon="download"></i> Download filings</button></div></header>
+<main class="wrap">
+<section class="hero"><div><div class="meta"><i data-icon="calendar"></i> Incorporated 11 July 2016 <span>•</span> 18 unique filings</div>
+<h1>Tarangini Packaging Private Limited</h1>
+<p>Tarangini started with ₹1 lakh in capital and a first-year loss. By FY 2024–25, it earned ₹1.02 crore in profit on ₹11.25 crore in revenue, its strongest reported year.</p></div><img src="parcels.svg" alt=""></section>
+<nav><button data-tab="overview" aria-pressed="true"><i data-icon="grid"></i>Overview</button><button data-tab="timeline"><i data-icon="time"></i>Timeline</button><button data-tab="notes"><i data-icon="shield"></i>Data notes <b>6</b></button></nav>
+<div id="overview">
+<div class="layout">
+<section class="card financial"><div class="row"><h2>Financial performance</h2><div class="switch"><button id="chartBtn" aria-pressed="true" aria-label="Chart view"><i data-icon="chart"></i>Chart</button><button id="tableBtn" aria-label="Table view"><i data-icon="table"></i>Table</button></div></div>
+<div id="chart"><div class="legend"><span>Revenue</span><span>Profit</span><small>₹ lakh · FY ending</small></div><div id="plot"></div>
+<div class="key"><span>Missing accounts</span><span>Unit to verify</span></div></div>
+<div id="table" hidden></div></section>
+<aside class="card"><div class="row"><h2>Year snapshot</h2><select id="year" aria-label="Financial year"></select></div><div id="stats" aria-live="polite"></div><button class="link" id="detail"><i data-icon="file"></i> View year details</button></aside>
+</div>
+<h2 class="story">The story so far</h2><div id="summary"></div></div>
+<section id="timeline" hidden><div class="row"><h2>Year by year</h2><button id="expand">Expand all</button></div><p>Accounts and returns follow their financial year. Other events follow their filing date, from April to March.</p><div id="years"></div></section>
+<section id="notes" hidden><h2>How we read the filings</h2><p>19 original entries · 18 unique filings · 8 years with accounts</p><div id="issues"></div></section>
+<footer>Fictional company and figures for demonstration only. <span>Filings through 30 October 2025</span></footer>
+</main><script src="ui.js"></script></body></html>

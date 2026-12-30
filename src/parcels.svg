@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 210">
+<defs>
+<linearGradient id="a" x2="1" y2="1"><stop stop-color="#b8abff"/><stop offset="1" stop-color="#8772ee"/></linearGradient>
+<linearGradient id="b" x2=".2" y2="1"><stop stop-color="#8062e2"/><stop offset="1" stop-color="#5233bb"/></linearGradient>
+<g id="box">
+<path fill="url(#a)" d="M0 30 70 59V129L0 99Z"/>
+<path fill="url(#b)" d="M70 59 138 30V99L70 129Z"/>
+<path fill="#d4caff" d="M0 30 68 1 138 30 70 59Z"/>
+<path fill="#f6f3ff" d="M27 18 42 12 112 41 97 48Z"/>
+<path fill="#c1b4fb" d="M97 48 112 41V64L97 71Z"/>
+<g transform="matrix(1 .42 0 1 10 61)"><rect width="31" height="24" fill="white" rx="2"/><path stroke="#4a3590" stroke-width="2" d="M4 6H25M4 10H17M4 14V21M9 14V21M12 14V21M19 14V21M22 14V21M26 14V21"/></g>
+<path stroke="#ddd4ff" fill="none" stroke-width="2" d="M115 98 131 91M119 92V79l-3 6m3-6 3 3M127 89V76l-3 6m3-6 3 3"/>
+</g></defs>
+<path stroke="#b3a2f8" stroke-width="1.6" stroke-dasharray="5 5" fill="none" d="M0 153Q99 110 65 70C28 31 26 111 125 110S335 66 372 0"/>
+<path fill="#dcd6fa" d="m49 152 117-48 192 43-137 61Z"/>
+<use href="#box" transform="translate(215 55) scale(.86)"/>
+<use href="#box" transform="translate(112 9) scale(1.28)"/>
+<use href="#box" transform="translate(67 99) scale(.79)"/>
+<path fill="#8564eb" d="m98 25 4 12 11 4-11 4-4 12-4-12-11-4 11-4zm222 0 3 9 9 3-9 3-3 9-3-9-9-3 9-3zM30 107l2 6 7 2-7 2-2 7-2-7-6-2 6-2z"/>
+</svg>
